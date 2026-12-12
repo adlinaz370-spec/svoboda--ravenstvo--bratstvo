@@ -1,0 +1,811 @@
+
+:root {
+    --wine: #641d2b;
+    --dark: #271519;
+    --red: #8e293b;
+    --cream: #f4ead9;
+    --paper: #e9dcc5;
+    --gold: #bd9560;
+    --muted: #856f66;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* НАВИГАЦИЯ */
+
+.navbar {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* ГЛАВНАЯ */
+
+.hero {
+    min-height: 690px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(39,21,25,.94),
+            rgba(39,21,25,.35)
+        ),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Prise_de_la_Bastille.jpg')
+        center 48%/cover;
+    color: var(--cream);
+    padding: 120px 10%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 10vw, 125px);
+    line-height: .83;
+    margin-bottom: 35px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 520px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #e4d5c6;
+}
+
+.hero-date {
+    position: absolute;
+    bottom: 30px;
+    right: 8%;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+}
+
+/* КНОПКИ */
+
+.main-btn {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 30px;
+    background: var(--wine);
+    color: white;
+    padding: 16px 27px;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    transform: translateY(-3px);
+}
+
+/* ОБЩИЕ СЕКЦИИ */
+
+section {
+    padding: 100px 10%;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    color: var(--red);
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.section-intro {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 45px;
+}
+
+/* О РЕВОЛЮЦИИ */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.intro p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.intro-image {
+    min-height: 440px;
+    background:
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Prise_de_la_Bastille.jpg')
+        center/cover;
+    border: 10px solid var(--paper);
+    outline: 1px solid var(--gold);
+}
+
+/* ПРИЧИНЫ */
+
+.dark-section {
+    background: var(--dark);
+    color: var(--cream);
+}
+
+.dark-section .section-label {
+    color: var(--gold);
+}
+
+.dark-section .section-intro {
+    color: #c8b6a7;
+}
+
+.cause-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cause-card {
+    border: 1px solid #65434a;
+    padding: 30px;
+    transition: .3s;
+}
+
+.cause-card:hover {
+    background: #44232b;
+    transform: translateY(-5px);
+}
+
+.cause-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    color: var(--gold);
+}
+
+.cause-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.cause-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #c8b6a7;
+}
+
+/* ИНТЕРАКТИВНЫЙ ТАЙМЛАЙН */
+
+.timeline-section {
+    background: var(--paper);
+}
+
+.timeline-interactive {
+    max-width: 1000px;
+    margin: 50px auto 0;
+}
+
+.timeline-years {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 15px 5px 25px;
+    border-bottom: 2px solid var(--wine);
+}
+
+.year-btn {
+    flex: 0 0 auto;
+    border: none;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 8px 12px;
+    position: relative;
+    transition: .3s;
+}
+
+.year-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -27px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--muted);
+    border-radius: 50%;
+}
+
+.year-btn.active {
+    color: var(--wine);
+    font-weight: 700;
+}
+
+.year-btn.active::after {
+    width: 16px;
+    height: 16px;
+    bottom: -30px;
+    background: var(--gold);
+    border: 3px solid var(--wine);
+}
+
+.timeline-events {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.timeline-event-btn {
+    text-align: left;
+    padding: 25px;
+    border: 1px solid #d1bda1;
+    background: #f7efe2;
+    cursor: pointer;
+    transition: .3s;
+    color: var(--dark);
+}
+
+.timeline-event-btn:hover,
+.timeline-event-btn.active {
+    background: var(--wine);
+    color: var(--cream);
+    transform: translateY(-3px);
+}
+
+.event-small-date {
+    display: block;
+    color: #9a634e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.timeline-event-btn.active .event-small-date,
+.timeline-event-btn:hover .event-small-date {
+    color: #dfb77d;
+}
+
+.timeline-event-btn h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.timeline-event-btn p {
+    font-size: 11px;
+    line-height: 1.7;
+    opacity: .75;
+}
+
+.timeline-detail {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 30px;
+    margin-top: 35px;
+    padding: 40px;
+    background: var(--dark);
+    color: var(--cream);
+    border: 1px solid var(--gold);
+    min-height: 220px;
+}
+
+.detail-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    color: var(--gold);
+    border-right: 1px solid #74504c;
+    display: flex;
+    align-items: center;
+}
+
+.detail-label {
+    color: var(--gold);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.timeline-detail h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.timeline-detail p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #d5c4b6;
+}
+
+/* ЛИЧНОСТИ */
+
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.person-card {
+    background: #fffaf0;
+    border: 1px solid #d8c6aa;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.person-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px #43252a18;
+}
+
+.person-image {
+    height: 270px;
+    overflow: hidden;
+    background: #54202d;
+    border-bottom: 3px solid var(--gold);
+}
+
+.person-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: sepia(12%) contrast(1.02);
+    transition: transform .5s;
+}
+
+.person-card:hover .person-image img {
+    transform: scale(1.06);
+}
+
+.person-info {
+    padding: 25px;
+}
+
+.person-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.person-role {
+    display: block;
+    color: var(--red);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.person-info p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.image-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+/* ТЕСТ */
+
+.quiz-section {
+    background: var(--wine);
+    color: var(--cream);
+    text-align: center;
+}
+
+.quiz-section .section-label {
+    color: var(--gold);
+}
+
+.quiz-section .section-title {
+    max-width: 750px;
+    margin: 0 auto 25px;
+}
+
+.quiz-section > p {
+    color: #e2c9c0;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 550px;
+    margin: auto;
+}
+
+.quiz-box {
+    max-width: 650px;
+    margin: 45px auto 0;
+    padding: 45px;
+    border: 1px solid var(--gold);
+    background: #421722;
+}
+
+.quiz-symbol {
+    font-size: 50px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.quiz-box > p {
+    color: #e2c9c0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.quiz-box .main-btn {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.quiz-box .main-btn:hover {
+    background: var(--cream);
+}
+
+.quiz-result {
+    margin-top: 30px;
+    padding: 30px;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+.quiz-result h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: var(--wine);
+    margin-bottom: 15px;
+}
+
+.quiz-result p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* РЕВОЛЮЦИОННЫЙ ХАОС */
+
+.chaos-section {
+    background: var(--wine);
+    color: var(--cream);
+    text-align: center;
+}
+
+.chaos-section .section-label {
+    color: var(--gold);
+}
+
+.chaos-section .section-intro {
+    color: #e2c9c0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.chaos-card {
+    position: relative;
+    max-width: 650px;
+    margin: 50px auto 0;
+    padding: 55px 40px 35px;
+    background: var(--dark);
+    border: 1px solid var(--gold);
+    box-shadow: 12px 12px 0 #411622;
+    overflow: hidden;
+}
+
+.chaos-stamp {
+    display: inline-block;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    transform: rotate(-5deg);
+    margin-bottom: 30px;
+}
+
+.chaos-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.chaos-category {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.chaos-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.chaos-card p {
+    color: #d5c4b6;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.chaos-card .main-btn {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.chaos-card .main-btn:hover {
+    background: var(--cream);
+}
+
+.chaos-counter {
+    margin-top: 35px;
+    color: #987c70;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.chaos-disclaimer {
+    color: #e2c9c0;
+    font-size: 10px;
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+.chaos-card.updated {
+    animation: chaosShake .45s ease;
+}
+
+@keyframes chaosShake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px) rotate(-1deg); }
+    40% { transform: translateX(5px) rotate(1deg); }
+    60% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+}
+
+/* ИТОГИ */
+
+.consequences {
+    background: var(--paper);
+}
+
+.consequence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.consequence {
+    padding: 30px;
+    border-left: 4px solid var(--wine);
+    background: #f5ecde;
+}
+
+.consequence h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.consequence p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: var(--dark);
+    color: var(--cream);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+footer p {
+    font-size: 10px;
+    color: #b9a59b;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.footer-small {
+    margin-top: 25px;
+}
+
+/* АНИМАЦИИ */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* АДАПТАЦИЯ ПОД ТЕЛЕФОН */
+
+@media(max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+    }
+
+    .people-grid,
+    .cause-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    section {
+        padding: 70px 7%;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 80px 7%;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .hero-date {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .cause-grid,
+    .people-grid,
+    .consequence-grid,
+    .timeline-events {
+        grid-template-columns: 1fr;
+    }
+
+    .person-image {
+        height: 320px;
+    }
+
+    .timeline-detail {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .detail-number {
+        border-right: none;
+        border-bottom: 1px solid #74504c;
+        padding-bottom: 10px;
+        font-size: 45px;
+    }
+
+    .year-btn {
+        font-size: 19px;
+    }
+
+    .quiz-box,
+    .chaos-card {
+        padding: 30px 20px;
+    }
+
+    .chaos-card h3 {
+        font-size: 30px;
+    }
+}
