@@ -4,607 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Интерактивный исторический проект о Французской революции 1789–1799 годов">
 <title>LIBERTÉ! — Французская революция</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --wine: #641d2b;
-    --dark: #271519;
-    --red: #8e293b;
-    --cream: #f4ead9;
-    --paper: #e9dcc5;
-    --gold: #bd9560;
-    --muted: #856f66;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--cream);
-    color: var(--dark);
-    font-family: 'Montserrat', sans-serif;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* NAVIGATION */
-
-nav {
-    background: var(--dark);
-    color: var(--cream);
-    padding: 19px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 2px solid var(--gold);
-}
-
-.logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    color: var(--gold);
-}
-
-.nav-links {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.nav-links a {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 660px;
-    background:
-        linear-gradient(90deg, rgba(39,21,25,.96), rgba(39,21,25,.65)),
-        url('https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1800')
-        center/cover;
-    color: var(--cream);
-    padding: 130px 10%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-}
-
-.hero::after {
-    content: "1789 — 1799";
-    position: absolute;
-    bottom: 35px;
-    right: 8%;
-    color: var(--gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 35px;
-    letter-spacing: 5px;
-}
-
-.eyebrow {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    font-size: 12px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(65px, 10vw, 130px);
-    line-height: .85;
-    max-width: 850px;
-    text-transform: uppercase;
-}
-
-.hero h1 span {
-    color: var(--gold);
-    font-style: italic;
-}
-
-.hero p {
-    margin-top: 35px;
-    max-width: 530px;
-    line-height: 1.9;
-    font-size: 14px;
-    color: #e4d5c6;
-}
-
-.main-btn {
-    display: inline-block;
-    width: fit-content;
-    margin-top: 35px;
-    background: var(--wine);
-    color: white;
-    padding: 17px 30px;
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 2px;
-    border: 1px solid var(--gold);
-    cursor: pointer;
-    transition: .3s;
-}
-
-.main-btn:hover {
-    background: var(--gold);
-    color: var(--dark);
-    transform: translateY(-3px);
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 100px 10%;
-}
-
-.section-label {
-    color: var(--red);
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-.section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(42px, 6vw, 68px);
-    font-weight: 600;
-    line-height: 1;
-    margin-bottom: 25px;
-}
-
-.section-intro {
-    max-width: 650px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-    margin-bottom: 50px;
-}
-
-/* INTRO */
-
-.intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 65px;
-    align-items: center;
-}
-
-.intro-image {
-    min-height: 400px;
-    background: url('https://images.unsplash.com/photo-1566127992631-137a642a90f4?w=900')
-    center/cover;
-    border: 10px solid var(--paper);
-    outline: 1px solid var(--gold);
-}
-
-.intro-text p {
-    font-size: 14px;
-    line-height: 2;
-    color: var(--muted);
-    margin-bottom: 18px;
-}
-
-/* CAUSES */
-
-.causes {
-    background: var(--dark);
-    color: var(--cream);
-}
-
-.causes .section-label {
-    color: var(--gold);
-}
-
-.causes .section-intro {
-    color: #c8b6a7;
-}
-
-.cause-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.cause-card {
-    border: 1px solid #65434a;
-    padding: 30px;
-    transition: .3s;
-}
-
-.cause-card:hover {
-    background: #44232b;
-    transform: translateY(-5px);
-}
-
-.cause-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 45px;
-    color: var(--gold);
-}
-
-.cause-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    margin: 15px 0;
-}
-
-.cause-card p {
-    font-size: 12px;
-    line-height: 1.9;
-    color: #c8b6a7;
-}
-
-/* TIMELINE */
-
-.timeline-section {
-    background: var(--paper);
-}
-
-.timeline {
-    max-width: 850px;
-    margin: 50px auto 0;
-    position: relative;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 105px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--wine);
-}
-
-.event {
-    display: grid;
-    grid-template-columns: 85px 1fr;
-    gap: 45px;
-    margin-bottom: 40px;
-    position: relative;
-}
-
-.event::before {
-    content: '';
-    position: absolute;
-    left: 98px;
-    top: 7px;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--wine);
-    border: 3px solid var(--paper);
-}
-
-.event-date {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--wine);
-    text-align: right;
-}
-
-.event-content {
-    padding: 0 0 25px 0;
-    border-bottom: 1px solid #cbb99e;
-}
-
-.event-content h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
-    margin-bottom: 10px;
-}
-
-.event-content p {
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--muted);
-}
-
-.event-tag {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--red);
-    font-weight: 700;
-}
-
-/* PEOPLE */
-
-.people {
-    background: var(--cream);
-}
-
-.people-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.person-card {
-    background: #fffaf0;
-    border: 1px solid #d8c6aa;
-    transition: .3s;
-    overflow: hidden;
-}
-
-.person-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 30px #43252a18;
-}
-
-.person-placeholder {
-    height: 190px;
-    background: linear-gradient(135deg, #54202d, #9a5c52);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 55px;
-}
-
-.person-info {
-    padding: 25px;
-}
-
-.person-info h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px;
-    margin-bottom: 5px;
-}
-
-.person-role {
-    color: var(--red);
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-.person-info p {
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--muted);
-}
-
-/* FUN QUIZ */
-
-.quiz-section {
-    background: var(--wine);
-    color: var(--cream);
-    text-align: center;
-    padding: 110px 10%;
-}
-
-.quiz-section .section-label {
-    color: var(--gold);
-}
-
-.quiz-section .section-title {
-    max-width: 750px;
-    margin: 0 auto 25px;
-}
-
-.quiz-section p {
-    color: #e2c9c0;
-    font-size: 13px;
-    line-height: 1.9;
-    max-width: 550px;
-    margin: 0 auto;
-}
-
-.quiz-box {
-    max-width: 650px;
-    margin: 45px auto 0;
-    padding: 45px;
-    border: 1px solid var(--gold);
-    background: #421722;
-}
-
-.quiz-box .main-btn {
-    background: var(--gold);
-    color: var(--dark);
-    font-weight: 700;
-}
-
-.quiz-box .main-btn:hover {
-    background: var(--cream);
-}
-
-#result {
-    display: none;
-    margin-top: 35px;
-    padding: 30px;
-    background: var(--cream);
-    color: var(--dark);
-    animation: appear .4s ease;
-}
-
-#result h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 35px;
-    color: var(--wine);
-    margin-bottom: 15px;
-}
-
-#result p {
-    color: var(--muted);
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* CONSEQUENCES */
-
-.consequences {
-    background: var(--paper);
-}
-
-.consequence-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.consequence {
-    padding: 30px;
-    border-left: 4px solid var(--wine);
-    background: #f5ecde;
-}
-
-.consequence h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.consequence p {
-    font-size: 12px;
-    line-height: 1.9;
-    color: var(--muted);
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--dark);
-    color: var(--cream);
-    text-align: center;
-    padding: 55px 20px;
-}
-
-footer h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 45px;
-    color: var(--gold);
-    letter-spacing: 5px;
-}
-
-footer p {
-    font-size: 10px;
-    color: #b9a59b;
-    margin-top: 15px;
-    letter-spacing: 2px;
-}
-
-@media(max-width: 800px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .nav-links a {
-        font-size: 9px;
-    }
-
-    .hero {
-        min-height: 550px;
-        padding: 90px 7%;
-    }
-
-    section {
-        padding: 70px 7%;
-    }
-
-    .intro {
-        grid-template-columns: 1fr;
-    }
-
-    .cause-grid,
-    .people-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .timeline::before {
-        left: 75px;
-    }
-
-    .event {
-        grid-template-columns: 60px 1fr;
-        gap: 30px;
-    }
-
-    .event::before {
-        left: 68px;
-    }
-}
-
-@media(max-width: 550px) {
-    .cause-grid,
-    .people-grid,
-    .consequence-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 68px;
-    }
-
-    .timeline::before {
-        left: 60px;
-    }
-
-    .event {
-        grid-template-columns: 45px 1fr;
-        gap: 25px;
-    }
-
-    .event::before {
-        left: 53px;
-    }
-
-    .event-date {
-        font-size: 19px;
-    }
-
-    .event-content h3 {
-        font-size: 24px;
-    }
-
-    .quiz-box {
-        padding: 25px 15px;
-    }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<nav>
+<nav class="navbar">
     <a href="#home" class="logo">LIBERTÉ!</a>
     <div class="nav-links">
         <a href="#about">О революции</a>
@@ -612,35 +22,39 @@ footer p {
         <a href="#timeline">Хронология</a>
         <a href="#people">Личности</a>
         <a href="#quiz">Тест</a>
+        <a href="#chaos">Хаос</a>
         <a href="#results">Итоги</a>
     </div>
 </nav>
 
-<!-- HERO -->
+<!-- ГЛАВНАЯ -->
 
 <header class="hero" id="home">
-    <div class="eyebrow">1789 — 1799 · Великая французская революция</div>
-    <h1>Liberté!<br><span>Égalité!</span><br>Fraternité!</h1>
-    <p>
-        Короли теряют головы, народ требует хлеба,
-        а Франция переворачивает привычный мир.
-        Добро пожаловать в десятилетие, которое изменило историю.
-    </p>
-    <a href="#about" class="main-btn">Начать путешествие →</a>
+    <div class="hero-content">
+        <div class="eyebrow">Франция · 1789–1799</div>
+        <h1>LIBERTÉ!<br><span>ÉGALITÉ!</span><br>FRATERNITÉ!</h1>
+        <p>
+            Короли теряют головы, народ требует хлеба,
+            а Франция переворачивает привычный мир.
+            Добро пожаловать в десятилетие, которое изменило историю.
+        </p>
+        <a href="#about" class="main-btn">Начать путешествие →</a>
+    </div>
+    <div class="hero-date">1789 — 1799</div>
 </header>
 
-<!-- ABOUT -->
+<!-- О РЕВОЛЮЦИИ -->
 
 <section id="about">
     <div class="intro">
-        <div class="intro-text">
+        <div>
             <div class="section-label">Глава первая · Предыстория</div>
             <h2 class="section-title">Что вообще произошло?</h2>
             <p>
                 Французская революция — масштабное политическое и социальное
-                потрясение, начавшееся в 1789 году. Она уничтожила абсолютную
-                монархию, привела к провозглашению республики и изменила
-                политическое устройство Франции.
+                потрясение, начавшееся в 1789 году. Она привела к падению
+                абсолютной монархии, провозглашению республики и изменению
+                политического устройства Франции.
             </p>
             <p>
                 Старый порядок, при котором общество делилось на сословия,
@@ -659,391 +73,250 @@ footer p {
     </div>
 </section>
 
-<!-- CAUSES -->
+<!-- ПРИЧИНЫ -->
 
-<section class="causes" id="causes">
+<section class="dark-section" id="causes">
     <div class="section-label">Почему всё началось?</div>
     <h2 class="section-title">Три причины большого взрыва</h2>
     <p class="section-intro">
-        Революция не возникла на пустом месте. Французское общество
-        копило противоречия десятилетиями.
+        Революция не возникла на пустом месте.
+        Французское общество копило противоречия десятилетиями.
     </p>
 
     <div class="cause-grid">
-        <div class="cause-card">
-            <div class="cause-number">01</div>
+        <article class="cause-card">
+            <span class="cause-number">01</span>
             <h3>Социальное неравенство</h3>
             <p>
                 Общество делилось на три сословия. Духовенство и дворянство
-                обладали привилегиями, а третье сословие, куда входило
-                большинство населения, несло основное налоговое бремя.
+                обладали привилегиями, а третье сословие несло основное
+                налоговое бремя.
             </p>
-        </div>
+        </article>
 
-        <div class="cause-card">
-            <div class="cause-number">02</div>
+        <article class="cause-card">
+            <span class="cause-number">02</span>
             <h3>Экономический кризис</h3>
             <p>
                 Франция погрязла в долгах. Неурожаи, рост цен на хлеб
-                и финансовые проблемы государства усиливали недовольство
-                населения.
+                и финансовые проблемы государства усиливали недовольство.
             </p>
-        </div>
+        </article>
 
-        <div class="cause-card">
-            <div class="cause-number">03</div>
+        <article class="cause-card">
+            <span class="cause-number">03</span>
             <h3>Идеи Просвещения</h3>
             <p>
                 Философы говорили о свободе, равенстве, народном
-                суверенитете и правах человека. Старый порядок всё
-                больше противоречил новым общественным идеалам.
+                суверенитете и правах человека. Старый порядок
+                противоречил новым идеалам.
             </p>
-        </div>
+        </article>
     </div>
 </section>
 
-<!-- TIMELINE -->
+<!-- ИНТЕРАКТИВНЫЙ ТАЙМЛАЙН -->
 
 <section class="timeline-section" id="timeline">
     <div class="section-label">Глава вторая · Хроника событий</div>
-    <h2 class="section-title">Десять лет, изменивших Францию</h2>
+    <h2 class="section-title">Революция во времени</h2>
     <p class="section-intro">
-        От созыва Генеральных штатов до переворота Наполеона.
-        Листайте историю по порядку — скучно точно не будет.
+        Десять лет, которые изменили Францию.
+        Выберите год и исследуйте события революции.
     </p>
 
-    <div class="timeline">
-
-        <div class="event">
-            <div class="event-date">1789</div>
-            <div class="event-content">
-                <h3>Созыв Генеральных штатов</h3>
-                <p>
-                    5 мая Людовик XVI созывает Генеральные штаты, чтобы
-                    решить финансовые проблемы страны. Представители
-                    третьего сословия требуют политических изменений.
-                </p>
-                <span class="event-tag">Начало революции</span>
+    <div class="timeline-interactive">
+        <div class="timeline-years" id="timelineYears"></div>
+        <div class="timeline-events" id="timelineEvents"></div>
+        <div class="timeline-detail" id="timelineDetail" aria-live="polite">
+            <div class="detail-number">1789</div>
+            <div>
+                <div class="detail-label">Начало революции</div>
+                <h3>Выберите событие</h3>
+                <p>Нажмите на событие, чтобы узнать подробности.</p>
             </div>
         </div>
-
-        <div class="event">
-            <div class="event-date">1789</div>
-            <div class="event-content">
-                <h3>Клятва в зале для игры в мяч</h3>
-                <p>
-                    20 июня депутаты третьего сословия обещают не расходиться,
-                    пока Франция не получит конституцию. Они объявляют себя
-                    Национальным собранием.
-                </p>
-                <span class="event-tag">Политический кризис</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1789</div>
-            <div class="event-content">
-                <h3>Взятие Бастилии</h3>
-                <p>
-                    14 июля парижане захватывают крепость-тюрьму Бастилию,
-                    которая становится символом королевского произвола.
-                    Эта дата считается главным символом начала революции.
-                </p>
-                <span class="event-tag">14 июля · День революции</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1789</div>
-            <div class="event-content">
-                <h3>Отмена феодальных привилегий</h3>
-                <p>
-                    В ночь на 4 августа Национальное собрание принимает
-                    решения об отмене многих феодальных повинностей
-                    и сословных привилегий.
-                </p>
-                <span class="event-tag">Конец старого порядка</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1789</div>
-            <div class="event-content">
-                <h3>Декларация прав человека и гражданина</h3>
-                <p>
-                    26 августа принимается документ, провозгласивший
-                    свободу и равенство людей в правах, народный
-                    суверенитет и основные гражданские свободы.
-                </p>
-                <span class="event-tag">Новые идеалы</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1791</div>
-            <div class="event-content">
-                <h3>Первая конституция Франции</h3>
-                <p>
-                    Франция становится конституционной монархией.
-                    Власть короля ограничивается конституцией,
-                    законодательные полномочия получает Законодательное собрание.
-                </p>
-                <span class="event-tag">Конституционная монархия</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1792</div>
-            <div class="event-content">
-                <h3>Падение монархии</h3>
-                <p>
-                    10 августа восстание в Париже приводит к свержению
-                    власти короля. В сентябре Франция провозглашается республикой.
-                </p>
-                <span class="event-tag">Первая республика</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1793</div>
-            <div class="event-content">
-                <h3>Казнь Людовика XVI</h3>
-                <p>
-                    21 января бывший король Людовик XVI казнён на гильотине.
-                    Монархия окончательно уходит в прошлое, а революция
-                    становится всё более радикальной.
-                </p>
-                <span class="event-tag">Конец королевской власти</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1793</div>
-            <div class="event-content">
-                <h3>Начало эпохи террора</h3>
-                <p>
-                    Якобинцы во главе с Робеспьером усиливают контроль
-                    над страной. Революционный трибунал преследует
-                    противников революции. Массовые репрессии становятся
-                    характерной чертой этого периода.
-                </p>
-                <span class="event-tag">Радикализация революции</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1793</div>
-            <div class="event-content">
-                <h3>Казнь Марии-Антуанетты</h3>
-                <p>
-                    16 октября бывшая королева Франции казнена.
-                    Королевская семья больше не является центром
-                    политической жизни страны.
-                </p>
-                <span class="event-tag">Революционный террор</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1794</div>
-            <div class="event-content">
-                <h3>Переворот 9 термидора</h3>
-                <p>
-                    Робеспьер и его сторонники теряют власть.
-                    28 июля Робеспьер казнён. Эпоха якобинского террора
-                    подходит к концу.
-                </p>
-                <span class="event-tag">Падение Робеспьера</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1795</div>
-            <div class="event-content">
-                <h3>Установление Директории</h3>
-                <p>
-                    Принимается новая конституция. Исполнительная власть
-                    передаётся Директории из пяти директоров.
-                    Страна пытается вернуться к политической стабильности.
-                </p>
-                <span class="event-tag">Новый политический режим</span>
-            </div>
-        </div>
-
-        <div class="event">
-            <div class="event-date">1799</div>
-            <div class="event-content">
-                <h3>Переворот 18 брюмера</h3>
-                <p>
-                    Наполеон Бонапарт совершает государственный переворот
-                    9–10 ноября. Директория падает, устанавливается
-                    режим Консульства. Традиционно это событие считают
-                    завершением Французской революции.
-                </p>
-                <span class="event-tag">Конец революционной эпохи</span>
-            </div>
-        </div>
-
     </div>
 </section>
 
-<!-- PEOPLE -->
+<!-- ЛИЧНОСТИ -->
 
-<section class="people" id="people">
+<section id="people">
     <div class="section-label">Глава третья · Главные герои</div>
     <h2 class="section-title">Лица революции</h2>
     <p class="section-intro">
         Люди, которые меняли историю, боролись за власть,
-        вдохновляли толпы и иногда сами становились жертвами революции.
+        вдохновляли толпы и сами становились жертвами революции.
     </p>
 
     <div class="people-grid">
 
-        <div class="person-card">
-            <div class="person-placeholder">XVI</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/LouisXVI-France1.jpg"
+                     alt="Портрет Людовика XVI" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Людовик XVI</h3>
-                <div class="person-role">Последний король старого порядка</div>
-                <p>
-                    Правил Францией в период кризиса монархии.
-                    Не смог справиться с финансовыми и политическими
-                    проблемами государства. Казнён в 1793 году.
-                </p>
+                <span class="person-role">Последний король старого порядка</span>
+                <p>Правил Францией в период кризиса монархии. Не смог справиться с финансовыми и политическими проблемами государства. Казнён в 1793 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">M-A</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MarieAntoinette_by_VigeeLeBrun.jpg"
+                     alt="Портрет Марии-Антуанетты" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Мария-Антуанетта</h3>
-                <div class="person-role">Королева Франции</div>
-                <p>
-                    Жена Людовика XVI. Стала одним из символов
-                    непопулярной монархии. Была казнена в 1793 году.
-                </p>
+                <span class="person-role">Королева Франции</span>
+                <p>Жена Людовика XVI. Стала одним из символов непопулярной монархии. Была казнена в 1793 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">MR</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robespierre.jpg"
+                     alt="Портрет Робеспьера" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Максимилиан Робеспьер</h3>
-                <div class="person-role">Якобинский лидер</div>
-                <p>
-                    Один из наиболее влиятельных деятелей революции.
-                    Выступал за республику и равенство, стал ключевой
-                    фигурой эпохи террора. Казнён в 1794 году.
-                </p>
+                <span class="person-role">Якобинский лидер</span>
+                <p>Один из влиятельнейших деятелей революции. Стал ключевой фигурой эпохи террора. Казнён в 1794 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">GD</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Georges_Danton_Carnavalet.jpg"
+                     alt="Портрет Дантона" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Жорж Дантон</h3>
-                <div class="person-role">Революционный деятель</div>
-                <p>
-                    Один из лидеров революции, оратор и политик.
-                    Позже выступил за смягчение террора, но был
-                    обвинён в контрреволюционной деятельности и казнён.
-                </p>
+                <span class="person-role">Революционный деятель</span>
+                <p>Один из лидеров революции, известный оратор и политик. Позже выступил за смягчение террора и был казнён в 1794 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">JM</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Paul_Marat_portre.jpg"
+                     alt="Портрет Марата" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Жан-Поль Марат</h3>
-                <div class="person-role">Журналист и радикал</div>
-                <p>
-                    Известный революционный публицист, редактор газеты
-                    «Друг народа». Был убит Шарлоттой Корде в 1793 году.
-                </p>
+                <span class="person-role">Журналист и радикал</span>
+                <p>Революционный публицист и редактор газеты «Друг народа». Убит Шарлоттой Корде в 1793 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">NB</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Napoleon_Bonaparte.jpg"
+                     alt="Портрет Наполеона" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Наполеон Бонапарт</h3>
-                <div class="person-role">Военный лидер и будущий император</div>
-                <p>
-                    Получил известность благодаря военным успехам.
-                    В 1799 году совершил переворот и пришёл к власти.
-                    Впоследствии стал императором Франции.
-                </p>
+                <span class="person-role">Военный лидер</span>
+                <p>Получил известность благодаря военным успехам. В 1799 году совершил переворот, а в 1804 году стал императором.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">OC</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Olympe_de_Gouges.png"
+                     alt="Портрет Олимпии де Гуж" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Олимпия де Гуж</h3>
-                <div class="person-role">Писательница и активистка</div>
-                <p>
-                    Выступала за права женщин. В 1791 году опубликовала
-                    «Декларацию прав женщины и гражданки».
-                    Была казнена в 1793 году.
-                </p>
+                <span class="person-role">Писательница и активистка</span>
+                <p>Выступала за права женщин. В 1791 году опубликовала «Декларацию прав женщины и гражданки». Казнена в 1793 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">SC</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Charlotte_Corday.PNG"
+                     alt="Портрет Шарлотты Корде" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Шарлотта Корде</h3>
-                <div class="person-role">Участница политического конфликта</div>
-                <p>
-                    Убила Жан-Поля Марата, считая его ответственным
-                    за радикализацию революции. Казнена в 1793 году.
-                </p>
+                <span class="person-role">Участница политического конфликта</span>
+                <p>Убила Жан-Поля Марата, считая его ответственным за радикализацию революции. Казнена в 1793 году.</p>
             </div>
-        </div>
+        </article>
 
-        <div class="person-card">
-            <div class="person-placeholder">LF</div>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_du_Motier,_Marquis_de_Lafayette.jpg"
+                     alt="Портрет маркиза де Лафайета" loading="lazy">
+            </div>
             <div class="person-info">
                 <h3>Лафайет</h3>
-                <div class="person-role">Военный и политик</div>
-                <p>
-                    Участник Американской революции и один из
-                    влиятельных деятелей первых лет Французской
-                    революции. Поддерживал конституционную монархию.
-                </p>
+                <span class="person-role">Военный и политик</span>
+                <p>Участник Американской революции и один из деятелей первых лет Французской революции. Поддерживал конституционную монархию.</p>
             </div>
-        </div>
+        </article>
 
     </div>
+    <p class="image-note">
+        Исторические портреты: Wikimedia Commons. Изображения могут иметь отдельные условия использования.
+    </p>
 </section>
 
-<!-- QUIZ -->
+<!-- ТЕСТ -->
 
 <section class="quiz-section" id="quiz">
     <div class="section-label">Глава четвёртая · Судьба решена</div>
     <h2 class="section-title">А кем бы вы были во время революции?</h2>
     <p>
-        Достаточно одного нажатия, чтобы узнать, какую роль
-        вы сыграли бы в событиях, перевернувших Францию.
-        Осторожно: некоторые судьбы не самые приятные.
+        Одно нажатие — и вы узнаете, какую роль сыграли бы
+        в событиях, перевернувших Францию.
     </p>
 
     <div class="quiz-box">
+        <div class="quiz-symbol">⚜</div>
         <p>Французская революция уже началась. Ваша судьба в руках истории.</p>
-        <button class="main-btn" onclick="getCharacter()">
-            Узнать свою судьбу →
-        </button>
-
-        <div id="result">
-            <h3 id="result-title"></h3>
-            <p id="result-description"></p>
-            <button class="main-btn" onclick="getCharacter()">
-                Попробовать ещё раз
-            </button>
+        <button class="main-btn" id="characterButton">Узнать свою судьбу →</button>
+        <div id="result" class="quiz-result" aria-live="polite" hidden>
+            <h3 id="resultTitle"></h3>
+            <p id="resultDescription"></p>
+            <button class="main-btn" id="againButton">Попробовать ещё раз</button>
         </div>
     </div>
 </section>
 
-<!-- RESULTS -->
+<!-- РЕВОЛЮЦИОННЫЙ ХАОС -->
+
+<section class="chaos-section" id="chaos">
+    <div class="section-label">Специальный выпуск · Экстренные новости</div>
+    <h2 class="section-title">Революционный хаос</h2>
+    <p class="section-intro">
+        Франция горит, политики спорят, народ недоволен.
+        Узнайте, что сегодня произошло на улицах Парижа.
+    </p>
+
+    <div class="chaos-card">
+        <div class="chaos-stamp">EXTRA! EXTRA!</div>
+        <div class="chaos-icon" id="chaosIcon">📰</div>
+        <div class="chaos-category" id="chaosCategory">СРОЧНЫЙ ВЫПУСК</div>
+        <h3 id="chaosTitle">Что происходит во Франции?</h3>
+        <p id="chaosDescription">
+            Кажется, сегодня опять что-то случилось.
+            Узнайте подробности!
+        </p>
+        <button class="main-btn" id="chaosButton">ВЫЗВАТЬ ХАОС →</button>
+        <div class="chaos-counter" id="chaosCounter">ВЫПУСК № 000</div>
+    </div>
+
+    <p class="chaos-disclaimer">
+        Некоторые ситуации основаны на реальных событиях,
+        другие — шуточные выдумки.
+    </p>
+</section>
+
+<!-- ИТОГИ -->
 
 <section class="consequences" id="results">
     <div class="section-label">Последняя глава · Наследие</div>
@@ -1054,42 +327,25 @@ footer p {
     </p>
 
     <div class="consequence-grid">
-
-        <div class="consequence">
+        <article class="consequence">
             <h3>Конец абсолютной монархии</h3>
-            <p>
-                Прежняя система королевской власти была разрушена.
-                Франция прошла путь от монархии к республике,
-                а затем к Консульству.
-            </p>
-        </div>
+            <p>Прежняя система королевской власти была разрушена. Франция прошла путь от монархии к республике, а затем к Консульству.</p>
+        </article>
 
-        <div class="consequence">
+        <article class="consequence">
             <h3>Равенство перед законом</h3>
-            <p>
-                Были отменены сословные привилегии и утверждался
-                принцип юридического равенства граждан.
-            </p>
-        </div>
+            <p>Были отменены сословные привилегии и утверждался принцип юридического равенства граждан.</p>
+        </article>
 
-        <div class="consequence">
+        <article class="consequence">
             <h3>Новые политические идеи</h3>
-            <p>
-                Идеи народного суверенитета, гражданских прав
-                и национального представительства получили
-                широкое распространение.
-            </p>
-        </div>
+            <p>Идеи народного суверенитета, гражданских прав и национального представительства получили широкое распространение.</p>
+        </article>
 
-        <div class="consequence">
+        <article class="consequence">
             <h3>Приход Наполеона</h3>
-            <p>
-                Переворот 1799 года открыл новую страницу истории.
-                Наполеон постепенно сосредоточил власть в своих руках,
-                а в 1804 году провозгласил себя императором.
-            </p>
-        </div>
-
+            <p>Переворот 1799 года открыл новую страницу истории. Наполеон сосредоточил власть в своих руках, а в 1804 году стал императором.</p>
+        </article>
     </div>
 </section>
 
@@ -1097,83 +353,9 @@ footer p {
     <h2>LIBERTÉ!</h2>
     <p>LIBERTÉ · ÉGALITÉ · FRATERNITÉ</p>
     <p>История Французской революции · 1789–1799</p>
-    <p style="margin-top:25px">Создано для учебного проекта</p>
+    <p class="footer-small">Учебный проект</p>
 </footer>
 
-<script>
-
-const characters = [
-    {
-        title: "Вы — продавец томатов 🍅",
-        description: "Вы просто торговали овощами на рынке, когда началась революция. Но революционеры решили, что вашим томатам самое место на баррикадах. Простите. Такая судьба работяг."
-    },
-    {
-        title: "Вы — парижский булочник 🥖",
-        description: "Вы просыпаетесь в пять утра, чтобы испечь хлеб. Но народ требует хлеба, цены растут, а толпа уже идёт к вашей лавке. Вы просто хотели спокойно работать."
-    },
-    {
-        title: "Вы — аристократ с плохим таймингом 👑",
-        description: "Ещё вчера вы устраивали роскошные приёмы, а сегодня почему-то скрываете свою фамилию. Совет: возможно, пора сменить причёску и уехать из страны."
-    },
-    {
-        title: "Вы — революционер-энтузиаст 🔥",
-        description: "Вы кричите «Свобода! Равенство! Братство!» громче всех. Правда, пока не совсем понимаете, что делать дальше. Но энергия у вас невероятная."
-    },
-    {
-        title: "Вы — журналист революционной газеты 📰",
-        description: "Вы пишете такие громкие статьи, что вас боятся даже самые влиятельные люди. Правда, однажды вам придётся объяснять, почему ваша вчерашняя позиция уже не актуальна."
-    },
-    {
-        title: "Вы — прачка из Парижа 🧺",
-        description: "Вы знаете все городские новости раньше министров. Пока политики спорят, вы обсуждаете происходящее с соседками. Информационная сеть работает без сбоев."
-    },
-    {
-        title: "Вы — сторонник Робеспьера ⚖️",
-        description: "Вы верите в добродетель и революцию. Ваш девиз: никаких компромиссов! Но помните: политическая погода во Франции меняется быстрее, чем вы думаете."
-    },
-    {
-        title: "Вы — человек, который просто хотел покоя 🕊️",
-        description: "Вы не поддерживаете ни короля, ни якобинцев, ни жирондистов. Вы просто хотите, чтобы хлеб был дешёвым, а на улицах было спокойно. К сожалению, Франция пока не готова."
-    },
-    {
-        title: "Вы — военный, который верит в свою звезду ⚔️",
-        description: "Вы строите карьеру, пока вокруг хаос. Кто знает, может, однажды вас заметит какой-нибудь молодой генерал по фамилии Бонапарт?"
-    },
-    {
-        title: "Вы — придворный парикмахер 💇",
-        description: "Вы пережили смену моды, королей и политических режимов. Ваш главный талант — делать причёски людям, которые завтра могут потерять голову. Буквально."
-    },
-    {
-        title: "Вы — владелец винной лавки 🍷",
-        description: "Вы слышите все политические споры, потому что половина революции проходит у вас за столиками. Ваш бизнес процветает, но налоги всё ещё никто не отменил."
-    },
-    {
-        title: "Вы — тайный поклонник Наполеона 🎖️",
-        description: "Пока остальные спорят о будущем республики, вы уже уверены: этому маленькому генералу предстоит большое будущее. И, кажется, вы не ошиблись."
-    }
-];
-
-function getCharacter() {
-    const character = characters[
-        Math.floor(Math.random() * characters.length)
-    ];
-
-    document.getElementById("result-title").textContent = character.title;
-    document.getElementById("result-description").textContent = character.description;
-
-    const result = document.getElementById("result");
-    result.style.display = "block";
-    result.style.animation = "none";
-    result.offsetHeight;
-    result.style.animation = "appear .4s ease";
-
-    result.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
-
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
