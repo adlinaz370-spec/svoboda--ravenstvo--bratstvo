@@ -2,254 +2,360 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Интерактивный сайт о Великой французской революции 1789–1799 годов">
-  <title>Французская революция — Liberté!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Интерактивный исторический проект о Французской революции 1789–1799 годов">
+<title>LIBERTÉ! — Французская революция</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header class="header">
-    <a class="logo" href="#home">LIBERTÉ<span>!</span></a>
+<nav class="navbar">
+    <a href="#home" class="logo">LIBERTÉ!</a>
+    <div class="nav-links">
+        <a href="#about">О революции</a>
+        <a href="#causes">Причины</a>
+        <a href="#timeline">Хронология</a>
+        <a href="#people">Личности</a>
+        <a href="#quiz">Тест</a>
+        <a href="#chaos">Хаос</a>
+        <a href="#results">Итоги</a>
+    </div>
+</nav>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<!-- ГЛАВНАЯ -->
 
-    <nav class="navigation" id="navigation">
-      <a href="#about">О революции</a>
-      <a href="#causes">Причины</a>
-      <a href="#timeline">Хронология</a>
-      <a href="#people">Личности</a>
-      <a href="#quiz">Кто ты?</a>
-      <a href="#chaos">Хаос</a>
-    </nav>
-  </header>
+<header class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">Франция · 1789–1799</div>
+        <h1>LIBERTÉ!<br><span>ÉGALITÉ!</span><br>FRATERNITÉ!</h1>
+        <p>
+            Короли теряют головы, народ требует хлеба,
+            а Франция переворачивает привычный мир.
+            Добро пожаловать в десятилетие, которое изменило историю.
+        </p>
+        <a href="#about" class="main-btn">Начать путешествие →</a>
+    </div>
+    <div class="hero-date">1789 — 1799</div>
+</header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="eyebrow">1789 — 1799 · Франция</p>
-        <h1>LIBERTÉ!<br>ÉGALITÉ!<br>FRATERNITÉ!</h1>
-        <p class="hero-subtitle">История революции, которая изменила мир.</p>
-        <a href="#about" class="main-button">Начать путешествие <span>↓</span></a>
-      </div>
-      <div class="hero-note">Париж. 1789 год.</div>
-    </section>
+<!-- О РЕВОЛЮЦИИ -->
 
-    <section class="section intro" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">Пролог</p>
-        <h2>Когда старый мир<br><span>начал рушиться</span></h2>
-      </div>
-      <div class="intro-text">
-        <p>Французская революция — масштабное политическое и социальное потрясение, начавшееся в 1789 году. Она положила конец абсолютной монархии, изменила устройство французского общества и повлияла на развитие всей Европы.</p>
-        <p>За десять лет Франция прошла путь от королевской власти до республики, пережила террор, войны, политические перевороты и приход Наполеона Бонапарта.</p>
-        <div class="quote">«Свобода, равенство, братство»</div>
-        <p class="small-note">Но прежде чем лозунг стал символом, стране пришлось пережить немало хаоса.</p>
-      </div>
-    </section>
+<section id="about">
+    <div class="intro">
+        <div>
+            <div class="section-label">Глава первая · Предыстория</div>
+            <h2 class="section-title">Что вообще произошло?</h2>
+            <p>
+                Французская революция — масштабное политическое и социальное
+                потрясение, начавшееся в 1789 году. Она привела к падению
+                абсолютной монархии, провозглашению республики и изменению
+                политического устройства Франции.
+            </p>
+            <p>
+                Старый порядок, при котором общество делилось на сословия,
+                а власть принадлежала королю, оказался под угрозой.
+                Простые люди требовали справедливости, представители
+                третьего сословия — политических прав, а государство
+                находилось на грани финансового краха.
+            </p>
+            <p>
+                В итоге конфликт перерос в революцию, которая прошла через
+                несколько политических режимов, массовые протесты,
+                казни и масштабные реформы.
+            </p>
+        </div>
+        <div class="intro-image"></div>
+    </div>
+</section>
 
-    <section class="section causes" id="causes">
-      <div class="section-heading centered">
-        <p class="eyebrow">Предпосылки</p>
-        <h2>Почему всё <span>взорвалось?</span></h2>
-        <p class="section-description">К концу XVIII века французское общество оказалось в глубоком кризисе.</p>
-      </div>
+<!-- ПРИЧИНЫ -->
 
-      <div class="cause-grid">
+<section class="dark-section" id="causes">
+    <div class="section-label">Почему всё началось?</div>
+    <h2 class="section-title">Три причины большого взрыва</h2>
+    <p class="section-intro">
+        Революция не возникла на пустом месте.
+        Французское общество копило противоречия десятилетиями.
+    </p>
+
+    <div class="cause-grid">
         <article class="cause-card">
-          <span class="cause-number">01</span>
-          <div class="cause-icon">🥖</div>
-          <h3>Экономический кризис</h3>
-          <p>Государство было обременено долгами, цены на хлеб росли, а неурожаи усиливали недовольство населения.</p>
+            <span class="cause-number">01</span>
+            <h3>Социальное неравенство</h3>
+            <p>
+                Общество делилось на три сословия. Духовенство и дворянство
+                обладали привилегиями, а третье сословие несло основное
+                налоговое бремя.
+            </p>
         </article>
 
         <article class="cause-card">
-          <span class="cause-number">02</span>
-          <div class="cause-icon">👑</div>
-          <h3>Неравенство сословий</h3>
-          <p>Духовенство и дворянство обладали привилегиями, тогда как третье сословие несло основную налоговую нагрузку.</p>
+            <span class="cause-number">02</span>
+            <h3>Экономический кризис</h3>
+            <p>
+                Франция погрязла в долгах. Неурожаи, рост цен на хлеб
+                и финансовые проблемы государства усиливали недовольство.
+            </p>
         </article>
 
         <article class="cause-card">
-          <span class="cause-number">03</span>
-          <div class="cause-icon">📜</div>
-          <h3>Идеи Просвещения</h3>
-          <p>Философы обсуждали права человека, народный суверенитет, свободу и необходимость ограничения власти монарха.</p>
+            <span class="cause-number">03</span>
+            <h3>Идеи Просвещения</h3>
+            <p>
+                Философы говорили о свободе, равенстве, народном
+                суверенитете и правах человека. Старый порядок
+                противоречил новым идеалам.
+            </p>
         </article>
+    </div>
+</section>
 
-        <article class="cause-card">
-          <span class="cause-number">04</span>
-          <div class="cause-icon">⚖️</div>
-          <h3>Кризис монархии</h3>
-          <p>Людовик XVI не смог разрешить финансовые и политические противоречия, а доверие к королевской власти падало.</p>
-        </article>
-      </div>
-    </section>
+<!-- ИНТЕРАКТИВНЫЙ ТАЙМЛАЙН -->
 
-    <section class="section timeline-section" id="timeline">
-      <div class="section-heading centered">
-        <p class="eyebrow">1789–1799</p>
-        <h2>Десять лет, <span>которые всё изменили</span></h2>
-        <p class="section-description">Выбери год, чтобы увидеть главные события революции.</p>
-      </div>
+<section class="timeline-section" id="timeline">
+    <div class="section-label">Глава вторая · Хроника событий</div>
+    <h2 class="section-title">Революция во времени</h2>
+    <p class="section-intro">
+        Десять лет, которые изменили Францию.
+        Выберите год и исследуйте события революции.
+    </p>
 
-      <div class="timeline-years" id="timelineYears" aria-label="Выбор года"></div>
-
-      <div class="timeline-layout">
+    <div class="timeline-interactive">
+        <div class="timeline-years" id="timelineYears"></div>
         <div class="timeline-events" id="timelineEvents"></div>
-        <article class="timeline-detail" id="timelineDetail" aria-live="polite">
-          <p class="eyebrow">Выбери событие</p>
-          <h3>История ждёт</h3>
-          <p>Нажми на одно из событий слева, и здесь появится его описание.</p>
-        </article>
-      </div>
-    </section>
+        <div class="timeline-detail" id="timelineDetail" aria-live="polite">
+            <div class="detail-number">1789</div>
+            <div>
+                <div class="detail-label">Начало революции</div>
+                <h3>Выберите событие</h3>
+                <p>Нажмите на событие, чтобы узнать подробности.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <section class="section people-section" id="people">
-      <div class="section-heading centered">
-        <p class="eyebrow">Действующие лица</p>
-        <h2>Люди <span>революции</span></h2>
-        <p class="section-description">Монархи, политические деятели, публицисты и те, кто оказался в центре событий.</p>
-      </div>
+<!-- ЛИЧНОСТИ -->
 
-      <div class="people-grid">
+<section id="people">
+    <div class="section-label">Глава третья · Главные герои</div>
+    <h2 class="section-title">Лица революции</h2>
+    <p class="section-intro">
+        Люди, которые меняли историю, боролись за власть,
+        вдохновляли толпы и сами становились жертвами революции.
+    </p>
 
-        <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Callet._Louis_XVI.jpg" alt="Портрет Людовика XVI работы Антуана-Франсуа Калле" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Король Франции</p>
-            <h3>Людовик XVI</h3>
-            <p>Последний король Франции до установления республики. Его правление оказалось связано с финансовым кризисом, революцией и падением монархии.</p>
-          </div>
-        </article>
+    <div class="people-grid">
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MarieAntoinette_by_VigeeLeBrun.jpg" alt="Портрет Марии-Антуанетты" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Королева Франции</p>
-            <h3>Мария-Антуанетта</h3>
-            <p>Супруга Людовика XVI. Стала одним из символов непопулярной монархии и была казнена в 1793 году.</p>
-          </div>
-        </article>
-
-        <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robespierre.jpg" alt="Портрет Максимилиана Робеспьера" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Якобинский лидер</p>
-            <h3>Максимилиан Робеспьер</h3>
-            <p>Один из наиболее влиятельных деятелей революции. Связан с периодом якобинской диктатуры и политикой террора.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/LouisXVI-France1.jpg"
+                     alt="Портрет Людовика XVI" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Людовик XVI</h3>
+                <span class="person-role">Последний король старого порядка</span>
+                <p>Правил Францией в период кризиса монархии. Не смог справиться с финансовыми и политическими проблемами государства. Казнён в 1793 году.</p>
+            </div>
         </article>
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Georges_Danton_Carnavalet.jpg" alt="Портрет Жоржа Дантона" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Революционный деятель</p>
-            <h3>Жорж Дантон</h3>
-            <p>Один из заметных ораторов и политиков революции. Выступал за решительные действия в защиту республики.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MarieAntoinette_by_VigeeLeBrun.jpg"
+                     alt="Портрет Марии-Антуанетты" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Мария-Антуанетта</h3>
+                <span class="person-role">Королева Франции</span>
+                <p>Жена Людовика XVI. Стала одним из символов непопулярной монархии. Была казнена в 1793 году.</p>
+            </div>
         </article>
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Paul_Marat_portre.jpg" alt="Портрет Жан-Поля Марата" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Журналист и политик</p>
-            <h3>Жан-Поль Марат</h3>
-            <p>Публицист и влиятельный голос радикального крыла революции. Был убит Шарлоттой Корде в 1793 году.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robespierre.jpg"
+                     alt="Портрет Робеспьера" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Максимилиан Робеспьер</h3>
+                <span class="person-role">Якобинский лидер</span>
+                <p>Один из влиятельнейших деятелей революции. Стал ключевой фигурой эпохи террора. Казнён в 1794 году.</p>
+            </div>
         </article>
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Napoleon_Bonaparte.jpg" alt="Изображение Наполеона Бонапарта" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Военный и политик</p>
-            <h3>Наполеон Бонапарт</h3>
-            <p>Военный лидер, пришедший к власти в результате переворота 18 брюмера в 1799 году. Его возвышение завершило революционное десятилетие.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Georges_Danton_Carnavalet.jpg"
+                     alt="Портрет Дантона" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Жорж Дантон</h3>
+                <span class="person-role">Революционный деятель</span>
+                <p>Один из лидеров революции, известный оратор и политик. Позже выступил за смягчение террора и был казнён в 1794 году.</p>
+            </div>
         </article>
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Olympe_de_Gouges.png" alt="Портрет Олимпии де Гуж" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Писательница и активистка</p>
-            <h3>Олимпия де Гуж</h3>
-            <p>Автор «Декларации прав женщины и гражданки» 1791 года. Выступала за политическое равноправие женщин.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Paul_Marat_portre.jpg"
+                     alt="Портрет Марата" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Жан-Поль Марат</h3>
+                <span class="person-role">Журналист и радикал</span>
+                <p>Революционный публицист и редактор газеты «Друг народа». Убит Шарлоттой Корде в 1793 году.</p>
+            </div>
         </article>
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Charlotte_Corday.PNG" alt="Портрет Шарлотты Корде" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Участница революционных событий</p>
-            <h3>Шарлотта Корде</h3>
-            <p>Убила Жан-Поля Марата в 1793 году, считая его ответственным за радикализацию революции.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Napoleon_Bonaparte.jpg"
+                     alt="Портрет Наполеона" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Наполеон Бонапарт</h3>
+                <span class="person-role">Военный лидер</span>
+                <p>Получил известность благодаря военным успехам. В 1799 году совершил переворот, а в 1804 году стал императором.</p>
+            </div>
         </article>
 
         <article class="person-card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_du_Motier_Marquis_de_Lafayette.PNG" alt="Живописный портрет маркиза де Лафайета" loading="lazy">
-          <div class="person-info">
-            <p class="person-role">Политик и военный</p>
-            <h3>Маркиз де Лафайет</h3>
-            <p>Участник Американской войны за независимость и Французской революции. Поддерживал конституционную монархию и командовал Национальной гвардией.</p>
-          </div>
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Olympe_de_Gouges.png"
+                     alt="Портрет Олимпии де Гуж" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Олимпия де Гуж</h3>
+                <span class="person-role">Писательница и активистка</span>
+                <p>Выступала за права женщин. В 1791 году опубликовала «Декларацию прав женщины и гражданки». Казнена в 1793 году.</p>
+            </div>
         </article>
 
-      </div>
-    </section>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Charlotte_Corday.PNG"
+                     alt="Портрет Шарлотты Корде" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Шарлотта Корде</h3>
+                <span class="person-role">Участница политического конфликта</span>
+                <p>Убила Жан-Поля Марата, считая его ответственным за радикализацию революции. Казнена в 1793 году.</p>
+            </div>
+        </article>
 
-    <section class="section quiz-section" id="quiz">
-      <div class="quiz-content">
-        <p class="eyebrow">Историческая лотерея</p>
-        <h2>Кем бы ты был<br><span>во Франции 1789 года?</span></h2>
-        <p>Узнай, какую роль тебе могла бы отвести судьба в разгар революции. Историческая точность? Не обещаем. Веселье? Гарантируем.</p>
-        <button class="main-button" id="quizButton">Узнать свою судьбу</button>
-        <div class="quiz-result" id="quizResult" hidden aria-live="polite"></div>
-      </div>
-      <div class="quiz-decoration">⚜</div>
-    </section>
+        <article class="person-card">
+            <div class="person-image">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_du_Motier,_Marquis_de_Lafayette.jpg"
+                     alt="Портрет маркиза де Лафайета" loading="lazy">
+            </div>
+            <div class="person-info">
+                <h3>Лафайет</h3>
+                <span class="person-role">Военный и политик</span>
+                <p>Участник Американской революции и один из деятелей первых лет Французской революции. Поддерживал конституционную монархию.</p>
+            </div>
+        </article>
 
-    <section class="section chaos-section" id="chaos">
-      <div class="section-heading centered">
-        <p class="eyebrow">Срочные новости из Парижа</p>
-        <h2>Революционный <span>хаос</span></h2>
-        <p class="section-description">Париж сегодня неспокоен. Нажми на кнопку, чтобы узнать, что приключилось на этот раз.</p>
-      </div>
+    </div>
+    <p class="image-note">
+        Исторические портреты: Wikimedia Commons. Изображения могут иметь отдельные условия использования.
+    </p>
+</section>
 
-      <div class="chaos-box" id="chaosBox">
+<!-- ТЕСТ -->
+
+<section class="quiz-section" id="quiz">
+    <div class="section-label">Глава четвёртая · Судьба решена</div>
+    <h2 class="section-title">А кем бы вы были во время революции?</h2>
+    <p>
+        Одно нажатие — и вы узнаете, какую роль сыграли бы
+        в событиях, перевернувших Францию.
+    </p>
+
+    <div class="quiz-box">
+        <div class="quiz-symbol">⚜</div>
+        <p>Французская революция уже началась. Ваша судьба в руках истории.</p>
+        <button class="main-btn" id="characterButton">Узнать свою судьбу →</button>
+        <div id="result" class="quiz-result" aria-live="polite" hidden>
+            <h3 id="resultTitle"></h3>
+            <p id="resultDescription"></p>
+            <button class="main-btn" id="againButton">Попробовать ещё раз</button>
+        </div>
+    </div>
+</section>
+
+<!-- РЕВОЛЮЦИОННЫЙ ХАОС -->
+
+<section class="chaos-section" id="chaos">
+    <div class="section-label">Специальный выпуск · Экстренные новости</div>
+    <h2 class="section-title">Революционный хаос</h2>
+    <p class="section-intro">
+        Франция горит, политики спорят, народ недоволен.
+        Узнайте, что сегодня произошло на улицах Парижа.
+    </p>
+
+    <div class="chaos-card">
         <div class="chaos-stamp">EXTRA! EXTRA!</div>
-        <p class="chaos-counter" id="chaosCounter">Выпуск № 0</p>
         <div class="chaos-icon" id="chaosIcon">📰</div>
-        <h3 id="chaosTitle">В городе подозрительно тихо...</h3>
-        <p id="chaosText">Но это ненадолго. Кажется, кто-то уже несёт новости.</p>
-        <button class="main-button" id="chaosButton">ВЫЗВАТЬ ХАОС</button>
-      </div>
-    </section>
+        <div class="chaos-category" id="chaosCategory">СРОЧНЫЙ ВЫПУСК</div>
+        <h3 id="chaosTitle">Что происходит во Франции?</h3>
+        <p id="chaosDescription">
+            Кажется, сегодня опять что-то случилось.
+            Узнайте подробности!
+        </p>
+        <button class="main-btn" id="chaosButton">ВЫЗВАТЬ ХАОС →</button>
+        <div class="chaos-counter" id="chaosCounter">ВЫПУСК № 000</div>
+    </div>
 
-    <section class="section ending-section" id="ending">
-      <p class="eyebrow">Эпилог</p>
-      <h2>И что же <span>в итоге?</span></h2>
-      <p>Французская революция уничтожила основы абсолютной монархии и сословных привилегий, изменила политический язык Европы и закрепила идеи гражданских прав и народного суверенитета.</p>
-      <p>Однако путь к новому порядку оказался сложным: за революционными надеждами последовали террор, войны и политическая нестабильность. В 1799 году к власти пришёл Наполеон Бонапарт.</p>
-      <div class="ending-motto">Liberté. Égalité. Fraternité.</div>
-    </section>
-  </main>
+    <p class="chaos-disclaimer">
+        Некоторые ситуации основаны на реальных событиях,
+        другие — шуточные выдумки.
+    </p>
+</section>
 
-  <footer class="footer">
-    <p>Французская революция · 1789–1799</p>
-    <p>Учебный проект. Сделано с любовью к истории и небольшим количеством хаоса.</p>
-    <a href="#home">Наверх ↑</a>
-  </footer>
+<!-- ИТОГИ -->
 
-  <script src="script.js"></script>
+<section class="consequences" id="results">
+    <div class="section-label">Последняя глава · Наследие</div>
+    <h2 class="section-title">И что в итоге?</h2>
+    <p class="section-intro">
+        Революция закончилась, но её последствия продолжили
+        влиять на Францию и весь мир.
+    </p>
+
+    <div class="consequence-grid">
+        <article class="consequence">
+            <h3>Конец абсолютной монархии</h3>
+            <p>Прежняя система королевской власти была разрушена. Франция прошла путь от монархии к республике, а затем к Консульству.</p>
+        </article>
+
+        <article class="consequence">
+            <h3>Равенство перед законом</h3>
+            <p>Были отменены сословные привилегии и утверждался принцип юридического равенства граждан.</p>
+        </article>
+
+        <article class="consequence">
+            <h3>Новые политические идеи</h3>
+            <p>Идеи народного суверенитета, гражданских прав и национального представительства получили широкое распространение.</p>
+        </article>
+
+        <article class="consequence">
+            <h3>Приход Наполеона</h3>
+            <p>Переворот 1799 года открыл новую страницу истории. Наполеон сосредоточил власть в своих руках, а в 1804 году стал императором.</p>
+        </article>
+    </div>
+</section>
+
+<footer>
+    <h2>LIBERTÉ!</h2>
+    <p>LIBERTÉ · ÉGALITÉ · FRATERNITÉ</p>
+    <p>История Французской революции · 1789–1799</p>
+    <p class="footer-small">Учебный проект</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
